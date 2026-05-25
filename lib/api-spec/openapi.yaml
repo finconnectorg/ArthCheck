@@ -3,13 +3,19 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: ArthCheck — AI-powered fact-checking API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: checks
+    description: Fact-check operations
+  - name: claims
+    description: Individual claim operations
+  - name: anthropic
+    description: Anthropic AI chat operations
 paths:
   /healthz:
     get:
@@ -24,6 +30,275 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /checks:
+    get:
+      operationId: listChecks
+      tags: [checks]
+      summary: List recent fact-checks
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: List of fact-checks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FactCheck"
+    post:
+      operationId: createCheck
+      tags: [checks]
+      summary: Submit content for fact-checking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FactCheckInput"
+      responses:
+        "202":
+          description: Fact-check accepted and processing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FactCheck"
+
+  /checks/{id}:
+    get:
+      operationId: getCheck
+      tags: [checks]
+      summary: Get a fact-check by ID (with claims)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Fact-check with claims
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FactCheckWithClaims"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /checks/{id}/analyze:
+    post:
+      operationId: analyzeCheck
+      tags: [checks]
+      summary: Stream AI analysis for a fact-check (SSE)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: SSE stream of analysis progress and result
+          content:
+            text/event-stream: {}
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /checks/stats:
+    get:
+      operationId: getCheckStats
+      tags: [checks]
+      summary: Get aggregate fact-check statistics
+      responses:
+        "200":
+          description: Stats summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckStats"
+
+  /checks/recent-verdicts:
+    get:
+      operationId: getRecentVerdicts
+      tags: [checks]
+      summary: Get recent fact-checks with their verdicts
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 5
+      responses:
+        "200":
+          description: Recent checks with verdicts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FactCheck"
+
+  /claims/{id}:
+    get:
+      operationId: getClaim
+      tags: [claims]
+      summary: Get a single claim analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Claim analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Claim"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /anthropic/conversations:
+    get:
+      operationId: listAnthropicConversations
+      tags: [anthropic]
+      summary: List all conversations
+      responses:
+        "200":
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AnthropicConversation"
+    post:
+      operationId: createAnthropicConversation
+      tags: [anthropic]
+      summary: Create a new conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnthropicConversationInput"
+      responses:
+        "201":
+          description: Created conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnthropicConversation"
+
+  /anthropic/conversations/{id}:
+    get:
+      operationId: getAnthropicConversation
+      tags: [anthropic]
+      summary: Get conversation with messages
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Conversation with messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnthropicConversationWithMessages"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnthropicError"
+    delete:
+      operationId: deleteAnthropicConversation
+      tags: [anthropic]
+      summary: Delete a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnthropicError"
+
+  /anthropic/conversations/{id}/messages:
+    get:
+      operationId: listAnthropicMessages
+      tags: [anthropic]
+      summary: List messages in a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AnthropicMessage"
+    post:
+      operationId: sendAnthropicMessage
+      tags: [anthropic]
+      summary: Send a message and receive an AI response (SSE stream)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnthropicMessageInput"
+      responses:
+        "200":
+          description: SSE stream of assistant response chunks
+          content:
+            text/event-stream: {}
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +309,240 @@ components:
       required:
         - status
 
+    FactCheckInput:
+      type: object
+      properties:
+        content:
+          type: string
+          description: The text, article, or forward to fact-check
+        sourceUrl:
+          type: ["string", "null"]
+          description: Optional URL of the original source
+        language:
+          type: string
+          default: en
+          description: Language code (en, hi, etc.)
+      required:
+        - content
+
+    FactCheck:
+      type: object
+      properties:
+        id:
+          type: integer
+        content:
+          type: string
+        sourceUrl:
+          type: ["string", "null"]
+        language:
+          type: string
+        status:
+          type: string
+          enum: [pending, analyzing, completed, failed]
+        accuracyScore:
+          type: ["integer", "null"]
+          description: Overall accuracy 0-100
+        verdict:
+          type: ["string", "null"]
+          enum: [true, mostly_true, mixed, mostly_false, false, unverifiable, null]
+        summary:
+          type: ["string", "null"]
+        manipulationTactics:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: ["string", "null"]
+          format: date-time
+      required:
+        - id
+        - content
+        - language
+        - status
+        - createdAt
+
+    Claim:
+      type: object
+      properties:
+        id:
+          type: integer
+        factCheckId:
+          type: integer
+        claimText:
+          type: string
+        verdict:
+          type: ["string", "null"]
+          enum: [true, mostly_true, mixed, mostly_false, false, unverifiable, null]
+        explanation:
+          type: ["string", "null"]
+        claimedFigure:
+          type: ["string", "null"]
+        verifiedFigure:
+          type: ["string", "null"]
+        sourceLinks:
+          type: ["string", "null"]
+          description: JSON array of source URLs
+        confidenceScore:
+          type: ["integer", "null"]
+        orderIndex:
+          type: integer
+      required:
+        - id
+        - factCheckId
+        - claimText
+        - orderIndex
+
+    FactCheckWithClaims:
+      type: object
+      properties:
+        id:
+          type: integer
+        content:
+          type: string
+        sourceUrl:
+          type: ["string", "null"]
+        language:
+          type: string
+        status:
+          type: string
+          enum: [pending, analyzing, completed, failed]
+        accuracyScore:
+          type: ["integer", "null"]
+        verdict:
+          type: ["string", "null"]
+          enum: [true, mostly_true, mixed, mostly_false, false, unverifiable, null]
+        summary:
+          type: ["string", "null"]
+        manipulationTactics:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: ["string", "null"]
+          format: date-time
+        claims:
+          type: array
+          items:
+            $ref: "#/components/schemas/Claim"
+      required:
+        - id
+        - content
+        - language
+        - status
+        - createdAt
+        - claims
+
+    CheckStats:
+      type: object
+      properties:
+        totalChecks:
+          type: integer
+        completedChecks:
+          type: integer
+        trueCount:
+          type: integer
+        falseCount:
+          type: integer
+        mixedCount:
+          type: integer
+        avgAccuracyScore:
+          type: ["number", "null"]
+        checksToday:
+          type: integer
+      required:
+        - totalChecks
+        - completedChecks
+        - trueCount
+        - falseCount
+        - mixedCount
+        - checksToday
+
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    AnthropicConversation:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - createdAt
+
+    AnthropicMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: integer
+        role:
+          type: string
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - conversationId
+        - role
+        - content
+        - createdAt
+
+    AnthropicConversationInput:
+      type: object
+      properties:
+        title:
+          type: string
+      required:
+        - title
+
+    AnthropicMessageInput:
+      type: object
+      properties:
+        content:
+          type: string
+      required:
+        - content
+
+    AnthropicConversationWithMessages:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnthropicMessage"
+      required:
+        - id
+        - title
+        - createdAt
+        - messages
+
+    AnthropicError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
