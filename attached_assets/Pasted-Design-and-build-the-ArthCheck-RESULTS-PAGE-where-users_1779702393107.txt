@@ -1,0 +1,104 @@
+Design and build the ArthCheck RESULTS PAGE — where users see their 
+full verification report. This page must be visually stunning, clear,
+and shareable.
+
+LAYOUT: Single-page scroll with sticky header showing overall score.
+
+SECTION A — VERDICT HERO BANNER:
+  - Full-width banner color-coded by verdict:
+      Green gradient = Verified True
+      Yellow = Mostly True
+      Orange = Mixed/Misleading
+      Red = Mostly False
+      Dark Red = False/Fabricated
+  - Giant verdict label (e.g., "🔴 MOSTLY FALSE")
+  - Overall Accuracy Score displayed as large animated number (0–100%)
+  - Shareable snippet: "TruthLens rated this claim 23% accurate. Here's why."
+  - Share buttons: WhatsApp | Twitter/X | Copy Link | Download PDF
+
+SECTION B — ACCURACY DASHBOARD (Charts):
+  Chart 1 — Donut/Radial Chart:
+    Center: Overall Score %
+    Segments: % Verified | % Misleading | % False | % Unverifiable
+  
+  Chart 2 — Claim-by-Claim Horizontal Bar Chart:
+    Each claim gets its own bar (0–100%)
+    Color-coded. Hover/tap shows detail.
+  
+  Chart 3 — (If numerical data present) Comparison Bar Chart:
+    "Claimed Figure" bar vs "Official Figure" bar
+    Side by side, clearly labeled
+    Deviation % shown prominently
+  
+  Chart 4 — Source Trust Radar Chart:
+    Shows trustworthiness of all sources involved
+    Axes: Credibility, Independence, Track Record, Officialness, Recency
+
+SECTION C — CLAIM-BY-CLAIM BREAKDOWN:
+  For each extracted claim, show an expandable card:
+  
+  Card Header:
+    - Claim text (quoted, highlighted in original message)
+    - Score badge (color-coded %)
+    - Verdict chip (Verified / False / Misleading / Unverifiable)
+    - Expand arrow
+  
+  Card Expanded:
+    - What we found (plain English explanation, 2–3 sentences)
+    - Real Figure vs Claimed Figure (if numerical, shown in bold comparison)
+    - Deviation percentage (e.g., "Claimed 8.2% GDP growth. Actual: 6.8%. 
+      Overstated by 20.6%")
+    - Sources consulted (list with links and trust scores)
+    - Primary verified source (highlighted, with date and URL)
+    - Red flags found (list with icons)
+    - Context note (if partially true, explain what's missing)
+
+SECTION D — RED FLAGS PANEL:
+  Bright red/orange panel listing ALL manipulation tactics found:
+  Each tactic shown with:
+    🚩 [Tactic Name]
+    Brief explanation of what it means
+    Where it appeared in the text (quoted)
+  Examples:
+    🚩 False Urgency — "Share immediately before this gets deleted"
+    🚩 Cherry-Picked Data — Uses Q1 data to imply full-year trend
+    🚩 Attribution Error — Quote attributed to PM Modi not found 
+       in any official statement
+    🚩 Outdated Content — This news is from March 2022, 
+       recirculated as current
+
+SECTION E — ORIGINAL MESSAGE VIEW:
+  Show the original pasted text with inline highlights:
+    Green highlight = Verified portion
+    Yellow = Misleading/partial
+    Red = False/fabricated
+    Grey underline = Unverifiable
+  Tooltip on each highlight showing brief verdict
+  "Annotated by TruthLens" watermark for shareability
+
+SECTION F — REAL SOURCES PANEL:
+  "What the official sources actually say"
+  List of verified sources consulted, each showing:
+    - Source name + logo
+    - Trust score badge
+    - What they actually report on this topic
+    - Date of official statement
+    - Direct link
+    - "This contradicts the claim" / "This confirms the claim" label
+
+SECTION G — SHARE & EXPORT:
+  - "Share this Fact-Check" — generates unique URL
+  - Download as PDF (full report, branded TruthLens)
+  - Download infographic (social-media ready image card)
+  - Copy embed code (for journalists/bloggers)
+  - WhatsApp share (pre-formatted message with verdict + link)
+
+SECTION H — WHAT TO DO NEXT:
+  - "Don't spread it" — if false
+  - "Report it" — links to Cyber Crime portal, WhatsApp report
+  - "Read the real story" — links to verified news sources
+  - "Verify another claim" — back to homepage input
+
+SECTION I — RELATED FACT-CHECKS:
+  Show 3 similar previously verified claims
+  "Others who pasted this also checked..."
