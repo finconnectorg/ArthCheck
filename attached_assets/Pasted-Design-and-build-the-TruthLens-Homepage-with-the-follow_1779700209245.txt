@@ -1,0 +1,66 @@
+Design and build the TruthLens Homepage with the following specifications:
+
+HERO SECTION:
+- Full-width, bold headline: "Is That News Real? Find Out in Seconds."
+- Subheadline: "Paste any message, news, or claim. We verify it against 
+  official government, financial, and scientific sources — instantly and free."
+- Central MEGA INPUT BOX (the star of the page):
+    • Large textarea (min 300px height on desktop, full-screen feel on mobile)
+    • Placeholder text cycling through examples:
+        "Paste a WhatsApp forward..."
+        "Paste a Telegram message..."
+        "Paste a news headline or article..."
+        "Paste an economic claim or statistic..."
+    • Character counter (max 5000 chars for free tier)
+    • Language auto-detect badge (shows detected language in real-time)
+    • Optional URL field below textarea: "Or paste a URL to verify"
+    • Optional image upload button: "Upload screenshot"
+    • BIG CTA BUTTON: "Verify Now →" (bright accent color, full-width on mobile)
+- Below CTA: Trust signals row — "No login needed • Free forever • 
+  Results in under 15 seconds • Trusted by [X] users"
+
+CATEGORY QUICK-SELECT CHIPS (below input, optional for user):
+- 🏛️ Government / Policy
+- 📈 Financial / Economic  
+- 🧬 Science / Health
+- ⚖️ Legal / Constitutional
+- 🌍 International Affairs
+- 📱 Viral Forward
+- 🗳️ Election / Political
+- (Selecting helps route to more accurate source clusters)
+
+LIVE STATS TICKER (real-time, animated):
+- "12,847 claims verified today"
+- "94.2% average accuracy detection rate"
+- "3,200+ trusted sources indexed"
+
+HOW IT WORKS SECTION (3 steps, icon + text):
+Step 1 — Paste: "Copy any suspicious message or news and paste it here"
+Step 2 — Analyze: "Our AI cross-references 100+ trusted global and 
+                    Indian official sources in real time"
+Step 3 — Know: "Get a full accuracy report with red flags, real figures, 
+                 and shareable results"
+
+TRUST BAND (logos of data sources used):
+Show logos/names of: PIB, RBI, WHO, Bloomberg, World Bank, 
+Ministry of Finance, SEBI, Reuters, AP Fact Check, etc.
+Animate them in a slow scroll.
+
+RECENT VERDICTS SECTION (public, anonymized):
+Show last 5 verified claims in cards:
+  - Claim snippet (first 80 chars)
+  - Category badge
+  - Accuracy score with color (red/orange/yellow/green)
+  - Time ago
+  - "View Full Report" link
+
+FEATURED FACT-CHECKS SECTION:
+- 3 editor-highlighted reports (can be auto-generated weekly)
+- Card with: headline, category, accuracy donut chart, key red flag found
+
+FOOTER:
+- About | Methodology | API Access | Privacy Policy | Contact
+- Social share buttons
+- "Built for truth. Powered by verified data."
+- Open-source badge (if applicable)
+- Newsletter signup: "Get weekly misinformation alerts in your inbox"
