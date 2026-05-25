@@ -38,6 +38,9 @@ export const ListChecksResponseItem = zod.object({
   "verdict": zod.union([zod.literal(true),zod.literal('mostly_true'),zod.literal('mixed'),zod.literal('mostly_false'),zod.literal(false),zod.literal('unverifiable'),zod.literal(null)]).nullish(),
   "summary": zod.string().nullish(),
   "manipulationTactics": zod.string().nullish(),
+  "sourceTrustScore": zod.number().nullish().describe('Overall source trust rating 0-100'),
+  "shareableVerdict": zod.string().nullish().describe('One-sentence shareable verdict'),
+  "processingTimeMs": zod.number().nullish().describe('Total analysis time in milliseconds'),
   "createdAt": zod.coerce.date(),
   "completedAt": zod.coerce.date().nullish()
 })
@@ -79,11 +82,16 @@ export const GetCheckResponse = zod.object({
   "id": zod.number(),
   "factCheckId": zod.number(),
   "claimText": zod.string(),
+  "claimType": zod.union([zod.literal('statistical'),zod.literal('attribution'),zod.literal('event'),zod.literal('causal'),zod.literal('predictive'),zod.literal('legal'),zod.literal('general'),zod.literal(null)]).nullish().describe('Claim classification type'),
   "verdict": zod.union([zod.literal(true),zod.literal('mostly_true'),zod.literal('mixed'),zod.literal('mostly_false'),zod.literal(false),zod.literal('unverifiable'),zod.literal(null)]).nullish(),
   "explanation": zod.string().nullish(),
   "claimedFigure": zod.string().nullish(),
   "verifiedFigure": zod.string().nullish(),
+  "deviationPct": zod.number().nullish().describe('Numerical deviation % between claimed and verified figures'),
+  "redFlags": zod.string().nullish().describe('JSON array of manipulation red flags'),
   "sourceLinks": zod.string().nullish().describe('JSON array of source URLs'),
+  "sourcesChecked": zod.string().nullish().describe('JSON array of source names checked'),
+  "primarySourceTrustScore": zod.number().nullish().describe('Trust score of primary source 0-100'),
   "confidenceScore": zod.number().nullish(),
   "orderIndex": zod.number()
 }))
@@ -131,6 +139,9 @@ export const GetRecentVerdictsResponseItem = zod.object({
   "verdict": zod.union([zod.literal(true),zod.literal('mostly_true'),zod.literal('mixed'),zod.literal('mostly_false'),zod.literal(false),zod.literal('unverifiable'),zod.literal(null)]).nullish(),
   "summary": zod.string().nullish(),
   "manipulationTactics": zod.string().nullish(),
+  "sourceTrustScore": zod.number().nullish().describe('Overall source trust rating 0-100'),
+  "shareableVerdict": zod.string().nullish().describe('One-sentence shareable verdict'),
+  "processingTimeMs": zod.number().nullish().describe('Total analysis time in milliseconds'),
   "createdAt": zod.coerce.date(),
   "completedAt": zod.coerce.date().nullish()
 })
@@ -148,11 +159,16 @@ export const GetClaimResponse = zod.object({
   "id": zod.number(),
   "factCheckId": zod.number(),
   "claimText": zod.string(),
+  "claimType": zod.union([zod.literal('statistical'),zod.literal('attribution'),zod.literal('event'),zod.literal('causal'),zod.literal('predictive'),zod.literal('legal'),zod.literal('general'),zod.literal(null)]).nullish().describe('Claim classification type'),
   "verdict": zod.union([zod.literal(true),zod.literal('mostly_true'),zod.literal('mixed'),zod.literal('mostly_false'),zod.literal(false),zod.literal('unverifiable'),zod.literal(null)]).nullish(),
   "explanation": zod.string().nullish(),
   "claimedFigure": zod.string().nullish(),
   "verifiedFigure": zod.string().nullish(),
+  "deviationPct": zod.number().nullish().describe('Numerical deviation % between claimed and verified figures'),
+  "redFlags": zod.string().nullish().describe('JSON array of manipulation red flags'),
   "sourceLinks": zod.string().nullish().describe('JSON array of source URLs'),
+  "sourcesChecked": zod.string().nullish().describe('JSON array of source names checked'),
+  "primarySourceTrustScore": zod.number().nullish().describe('Trust score of primary source 0-100'),
   "confidenceScore": zod.number().nullish(),
   "orderIndex": zod.number()
 })

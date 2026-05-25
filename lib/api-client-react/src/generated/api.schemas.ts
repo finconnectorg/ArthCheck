@@ -64,10 +64,42 @@ export interface FactCheck {
   summary?: string | null;
   /** @nullable */
   manipulationTactics?: string | null;
+  /**
+     * Overall source trust rating 0-100
+     * @nullable
+     */
+  sourceTrustScore?: number | null;
+  /**
+     * One-sentence shareable verdict
+     * @nullable
+     */
+  shareableVerdict?: string | null;
+  /**
+     * Total analysis time in milliseconds
+     * @nullable
+     */
+  processingTimeMs?: number | null;
   createdAt: string;
   /** @nullable */
   completedAt?: string | null;
 }
+
+/**
+ * Claim classification type
+ * @nullable
+ */
+export type ClaimClaimType = typeof ClaimClaimType[keyof typeof ClaimClaimType] | null;
+
+
+export const ClaimClaimType = {
+  statistical: 'statistical',
+  attribution: 'attribution',
+  event: 'event',
+  causal: 'causal',
+  predictive: 'predictive',
+  legal: 'legal',
+  general: 'general',
+} as const;
 
 /**
  * @nullable
@@ -88,6 +120,11 @@ export interface Claim {
   id: number;
   factCheckId: number;
   claimText: string;
+  /**
+     * Claim classification type
+     * @nullable
+     */
+  claimType?: ClaimClaimType;
   /** @nullable */
   verdict?: ClaimVerdict;
   /** @nullable */
@@ -97,10 +134,30 @@ export interface Claim {
   /** @nullable */
   verifiedFigure?: string | null;
   /**
+     * Numerical deviation % between claimed and verified figures
+     * @nullable
+     */
+  deviationPct?: number | null;
+  /**
+     * JSON array of manipulation red flags
+     * @nullable
+     */
+  redFlags?: string | null;
+  /**
      * JSON array of source URLs
      * @nullable
      */
   sourceLinks?: string | null;
+  /**
+     * JSON array of source names checked
+     * @nullable
+     */
+  sourcesChecked?: string | null;
+  /**
+     * Trust score of primary source 0-100
+     * @nullable
+     */
+  primarySourceTrustScore?: number | null;
   /** @nullable */
   confidenceScore?: number | null;
   orderIndex: number;

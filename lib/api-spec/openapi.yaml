@@ -349,6 +349,15 @@ components:
           type: ["string", "null"]
         manipulationTactics:
           type: ["string", "null"]
+        sourceTrustScore:
+          type: ["integer", "null"]
+          description: Overall source trust rating 0-100
+        shareableVerdict:
+          type: ["string", "null"]
+          description: One-sentence shareable verdict
+        processingTimeMs:
+          type: ["integer", "null"]
+          description: Total analysis time in milliseconds
         createdAt:
           type: string
           format: date-time
@@ -371,6 +380,10 @@ components:
           type: integer
         claimText:
           type: string
+        claimType:
+          type: ["string", "null"]
+          enum: [statistical, attribution, event, causal, predictive, legal, general, null]
+          description: Claim classification type
         verdict:
           type: ["string", "null"]
           enum: [true, mostly_true, mixed, mostly_false, false, unverifiable, null]
@@ -380,9 +393,21 @@ components:
           type: ["string", "null"]
         verifiedFigure:
           type: ["string", "null"]
+        deviationPct:
+          type: ["number", "null"]
+          description: Numerical deviation % between claimed and verified figures
+        redFlags:
+          type: ["string", "null"]
+          description: JSON array of manipulation red flags
         sourceLinks:
           type: ["string", "null"]
           description: JSON array of source URLs
+        sourcesChecked:
+          type: ["string", "null"]
+          description: JSON array of source names checked
+        primarySourceTrustScore:
+          type: ["integer", "null"]
+          description: Trust score of primary source 0-100
         confidenceScore:
           type: ["integer", "null"]
         orderIndex:

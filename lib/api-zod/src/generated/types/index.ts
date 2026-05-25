@@ -15,6 +15,7 @@ export * from './anthropicMessageInput';
 export * from './apiError';
 export * from './checkStats';
 export * from './claim';
+export * from './claimClaimType';
 export * from './claimVerdict';
 export * from './factCheck';
 export * from './factCheckInput';

@@ -1,0 +1,182 @@
+Build the ArthCheck Analysis Engine — the backend brain that processes 
+every claim submission. This is the most critical system.
+
+INPUT PROCESSING PIPELINE:
+
+Step 1 — INGESTION & PARSING:
+  - Accept: raw text, URL, or image (OCR via Tesseract/Google Vision)
+  - If URL: scrape full article text (use Newspaper3k or Playwright)
+  - If image: extract text via OCR, then treat as raw text
+  - Language detection: use langdetect library
+  - Auto-translate non-English to English for analysis (preserve original)
+  - Strip formatting noise, emojis (log them separately as tone signals)
+  - Tokenize into individual CLAIMS (sentence-level extraction)
+    → Use Claude to identify and list each distinct factual claim 
+      within the message, numbered and categorized
+
+Step 2 — CLAIM CLASSIFICATION:
+  For each extracted claim, classify as:
+  - Statistical/Numerical claim (contains numbers, %, growth figures)
+  - Attribution claim (quotes a person or institution)
+  - Event claim (says something happened)
+  - Causal claim (A caused B)
+  - Predictive claim (X will happen)
+  - Definition/Legal claim
+  Route each claim type to the appropriate verification module.
+
+Step 3 — SOURCE ROUTING ENGINE:
+  Based on claim classification AND user-selected category (or auto-detected):
+  
+  GOVERNMENT/POLICY CLAIMS → Query:
+    - pib.gov.in (Press Information Bureau)
+    - india.gov.in official portals
+    - Ministries' official Twitter/X handles (via API)
+    - Parliament session records (loksabha.nic.in, rajyasabha.nic.in)
+    - Gazette of India notifications
+    - State government press releases
+  
+  FINANCIAL/ECONOMIC CLAIMS → Query:
+    - RBI (rbi.org.in) data warehouse
+    - SEBI official circulars
+    - Ministry of Finance press releases
+    - World Bank Open Data API
+    - IMF Data API
+    - FRED (Federal Reserve Economic Data) API
+    - Bloomberg public data endpoints
+    - NSE/BSE official data
+    - MOSPI (Ministry of Statistics) releases
+  
+  HEALTH/SCIENCE CLAIMS → Query:
+    - WHO official statements and data
+    - ICMR (Indian Council of Medical Research)
+    - PubMed/NIH database
+    - CDC official data
+    - Nature, Lancet, NEJM (title/abstract search)
+    - Ministry of Health & Family Welfare
+  
+  INTERNATIONAL/GEOPOLITICAL → Query:
+    - UN official press releases
+    - MEA (Ministry of External Affairs) India
+    - Reuters, AP, AFP wire services
+    - Official embassy press releases
+  
+  LEGAL/CONSTITUTIONAL → Query:
+    - Supreme Court of India judgments (sci.gov.in)
+    - Indian Kanoon
+    - Ministry of Law & Justice
+    - Constitution of India official text
+  
+  VIRAL/GENERAL → Query:
+    - Snopes, PolitiFact, Alt News, Boom Live, Vishvas News
+    - Google Fact Check Tools API
+    - ClaimBuster API
+    - AFP Fact Check archives
+
+Step 4 — MULTI-LAYER VERIFICATION:
+  For EACH claim:
+  
+  Layer A — Direct Match Search:
+    Query all relevant sources above.
+    Look for direct confirmation OR contradiction.
+    Score: Confirmed / Contradicted / Unverifiable / Partially True
+  
+  Layer B — Numerical Accuracy Check (for data claims):
+    Extract every number from the claim.
+    Find the same metric in official sources.
+    Calculate deviation %: |claimed - actual| / actual × 100
+    Flag if deviation > 5% as "Numerical Inaccuracy"
+    Flag if deviation > 20% as "Significant Distortion"
+    Flag if deviation > 50% as "Fabricated Figure"
+  
+  Layer C — Source Credibility Check:
+    If the message cites a source:
+      → Verify if that source actually said it (attribution check)
+      → Rate the cited source's credibility (see Source Trust Engine)
+      → Check if quote is taken out of context
+    If no source cited:
+      → Mark as "Unattributed Claim" (automatic credibility deduction)
+  
+  Layer D — Manipulation Tactics Detection:
+    Scan for known misinformation patterns:
+      • Cherry-picking (uses one data point to imply a trend)
+      • False urgency ("share immediately", "breaking")
+      • Emotional amplification language
+      • Missing context (true fact presented misleadingly)
+      • Old content presented as new (check dates)
+      • Impersonation signals (fake govt logos/letterheads)
+      • Logical fallacies (false causation, strawman)
+    Use Claude prompt: "Identify any rhetorical manipulation 
+    techniques, logical fallacies, or framing bias in this text."
+  
+  Layer E — Date & Recency Check:
+    Extract any dates mentioned in the claim.
+    Verify if event actually occurred on that date.
+    Check if old news is being recirculated as new.
+    Flag "Outdated Content Being Recirculated" if applicable.
+
+Step 5 — SCORING ALGORITHM:
+
+  CLAIM ACCURACY SCORE (per claim, 0–100):
+    Base: Start at 100
+    - If directly contradicted by official source: -60
+    - Each numerical inaccuracy (>5%): -15 per figure
+    - Unattributed claim with no verification found: -30
+    - Manipulation tactic detected: -10 per tactic
+    - Old content recirculated: -20
+    - Partially true (missing context): -25
+    - Confirmed by 2+ trusted sources: +0 (no bonus, this is baseline)
+    - Confirmed by 1 source only: -10 (uncertainty penalty)
+    Floor: 0. Ceiling: 100.
+  
+  OVERALL MESSAGE ACCURACY SCORE:
+    Weighted average of all claim scores.
+    Weight by claim centrality (main claim > supporting claims).
+  
+  SOURCE TRUST SCORE (for cited sources, 0–100):
+    Criteria:
+      • Government official body: 90–100
+      • International institution (UN, WHO, World Bank): 85–95
+      • Tier-1 journalism (Reuters, AP, Bloomberg): 80–90
+      • Established national media: 65–80
+      • Regional media: 50–65
+      • Social media account (verified): 40–55
+      • Social media account (unverified): 10–30
+      • Anonymous/Unknown source: 0–15
+    Deduct if: history of corrections, bias reports, ownership conflicts
+  
+  VERDICT LABELS (based on Overall Score):
+    90–100: ✅ VERIFIED TRUE
+    70–89:  🟡 MOSTLY TRUE (minor inaccuracies)
+    50–69:  🟠 MIXED / MISLEADING (true facts, false framing)
+    25–49:  🔴 MOSTLY FALSE (significant distortions)
+    0–24:   ❌ FALSE / FABRICATED
+
+Step 6 — RESPONSE GENERATION:
+  Compile full JSON report:
+  {
+    "overall_score": int,
+    "verdict": string,
+    "verdict_label": string,
+    "claims": [
+      {
+        "claim_text": string,
+        "claim_type": string,
+        "score": int,
+        "verdict": string,
+        "evidence": [...],
+        "real_figure": string (if numerical),
+        "claimed_figure": string (if numerical),
+        "deviation_pct": float,
+        "red_flags": [...],
+        "sources_checked": [...],
+        "primary_source_url": string,
+        "primary_source_trust_score": int
+      }
+    ],
+    "manipulation_tactics": [...],
+    "source_trust_score": int,
+    "date_flags": [...],
+    "summary_for_layperson": string,
+    "shareable_verdict": string (1 sentence),
+    "processing_time_ms": int
+  }

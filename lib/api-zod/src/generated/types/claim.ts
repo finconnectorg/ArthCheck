@@ -5,12 +5,18 @@
  * ArthCheck — AI-powered fact-checking API
  * OpenAPI spec version: 0.1.0
  */
+import type { ClaimClaimType } from './claimClaimType';
 import type { ClaimVerdict } from './claimVerdict';
 
 export interface Claim {
   id: number;
   factCheckId: number;
   claimText: string;
+  /**
+     * Claim classification type
+     * @nullable
+     */
+  claimType?: ClaimClaimType;
   /** @nullable */
   verdict?: ClaimVerdict;
   /** @nullable */
@@ -20,10 +26,30 @@ export interface Claim {
   /** @nullable */
   verifiedFigure?: string | null;
   /**
+     * Numerical deviation % between claimed and verified figures
+     * @nullable
+     */
+  deviationPct?: number | null;
+  /**
+     * JSON array of manipulation red flags
+     * @nullable
+     */
+  redFlags?: string | null;
+  /**
      * JSON array of source URLs
      * @nullable
      */
   sourceLinks?: string | null;
+  /**
+     * JSON array of source names checked
+     * @nullable
+     */
+  sourcesChecked?: string | null;
+  /**
+     * Trust score of primary source 0-100
+     * @nullable
+     */
+  primarySourceTrustScore?: number | null;
   /** @nullable */
   confidenceScore?: number | null;
   orderIndex: number;

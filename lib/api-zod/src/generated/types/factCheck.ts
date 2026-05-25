@@ -26,6 +26,21 @@ export interface FactCheck {
   summary?: string | null;
   /** @nullable */
   manipulationTactics?: string | null;
+  /**
+     * Overall source trust rating 0-100
+     * @nullable
+     */
+  sourceTrustScore?: number | null;
+  /**
+     * One-sentence shareable verdict
+     * @nullable
+     */
+  shareableVerdict?: string | null;
+  /**
+     * Total analysis time in milliseconds
+     * @nullable
+     */
+  processingTimeMs?: number | null;
   createdAt: Date;
   /** @nullable */
   completedAt?: Date | null;
