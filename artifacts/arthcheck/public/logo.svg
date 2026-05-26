@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="14" fill="hsl(224,100%,45%)"/>
+  <path d="M60 18 L94 32 L94 62 C94 83 79 97 60 104 C41 97 26 83 26 62 L26 32 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+  <path d="M42 60 L54 73 L78 43" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="116" text-anchor="middle" fill="white" font-size="10" font-family="Georgia,serif" font-weight="bold" opacity="0.8">ArthCheck</text>
+</svg>

@@ -1,12 +1,23 @@
 import { useState } from "react";
-import { Link } from "wouter";
-import { ShieldCheck, History as HistoryIcon, Info, Twitter, Github, Send } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import {
+  ShieldCheck, History as HistoryIcon, Info, Twitter, Github, Send,
+  Search, User, LogOut, LayoutDashboard, Settings, ChevronDown,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Show, useClerk, useUser } from "@clerk/react";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [, navigate] = useLocation();
+  const { signOut } = useClerk();
+  const { user } = useUser();
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -14,6 +25,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     setSubscribed(true);
     setEmail("");
   };
+
+  const displayName = user?.firstName ?? user?.emailAddresses?.[0]?.emailAddress?.split("@")[0] ?? "Account";
+  const initials = (user?.firstName?.[0] ?? user?.emailAddresses?.[0]?.emailAddress?.[0] ?? "U").toUpperCase();
 
   return (
     <div className="min-h-[100dvh] flex flex-col selection:bg-primary/20 selection:text-primary">
@@ -27,10 +41,17 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <span className="font-serif font-bold text-xl tracking-tight">ArthCheck</span>
           </Link>
 
-          <nav className="flex items-center gap-5">
+          <nav className="flex items-center gap-1 sm:gap-2">
+            <Link
+              href="/explore"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors px-2 py-1 rounded"
+            >
+              <Search className="w-4 h-4" />
+              <span className="hidden sm:inline">Explore</span>
+            </Link>
             <Link
               href="/history"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors px-2 py-1 rounded"
               data-testid="link-nav-history"
             >
               <HistoryIcon className="w-4 h-4" />
@@ -38,12 +59,67 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </Link>
             <Link
               href="/about"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors px-2 py-1 rounded"
               data-testid="link-nav-methodology"
             >
               <Info className="w-4 h-4" />
               <span className="hidden sm:inline">Methodology</span>
             </Link>
+
+            {/* Auth buttons */}
+            <Show when="signed-out">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="ml-1 text-sm"
+                onClick={() => navigate("/sign-in")}
+              >
+                Sign in
+              </Button>
+              <Button
+                size="sm"
+                className="ml-1 text-sm"
+                onClick={() => navigate("/sign-up")}
+              >
+                Get started
+              </Button>
+            </Show>
+
+            <Show when="signed-in">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="ml-1 gap-1.5 text-sm">
+                    <div className="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
+                      {initials}
+                    </div>
+                    <span className="hidden sm:inline max-w-[80px] truncate">{displayName}</span>
+                    <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48">
+                  <div className="px-3 py-2 text-xs text-muted-foreground font-medium truncate">
+                    {user?.emailAddresses?.[0]?.emailAddress}
+                  </div>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => navigate("/dashboard")}>
+                    <LayoutDashboard className="w-4 h-4 mr-2" />
+                    Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate("/admin")}>
+                    <Settings className="w-4 h-4 mr-2" />
+                    Admin Panel
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    className="text-destructive focus:text-destructive"
+                    onClick={() => signOut({ redirectUrl: "/" })}
+                  >
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Sign out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </Show>
           </nav>
         </div>
       </header>
@@ -75,7 +151,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   rel="noopener noreferrer"
                   className="w-8 h-8 rounded-full border border-background/20 flex items-center justify-center hover:bg-background/10 transition-colors"
                   aria-label="Twitter"
-                  data-testid="link-social-twitter"
                 >
                   <Twitter className="w-4 h-4" />
                 </a>
@@ -85,7 +160,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   rel="noopener noreferrer"
                   className="w-8 h-8 rounded-full border border-background/20 flex items-center justify-center hover:bg-background/10 transition-colors"
                   aria-label="GitHub"
-                  data-testid="link-social-github"
                 >
                   <Github className="w-4 h-4" />
                 </a>
@@ -104,15 +178,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   { href: "/about", label: "About" },
                   { href: "/about", label: "Methodology" },
                   { href: "/history", label: "Archive" },
-                  { href: "#", label: "API Access" },
+                  { href: "/explore", label: "Explore" },
+                  { href: "/dashboard", label: "My Dashboard" },
                   { href: "#", label: "Privacy Policy" },
-                  { href: "#", label: "Contact" },
                 ].map(({ href, label }) => (
                   <li key={label}>
-                    <Link
-                      href={href}
-                      className="text-sm text-background/50 hover:text-background transition-colors"
-                    >
+                    <Link href={href} className="text-sm text-background/50 hover:text-background transition-colors">
                       {label}
                     </Link>
                   </li>

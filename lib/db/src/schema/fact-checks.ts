@@ -1,4 +1,4 @@
-import { pgTable, serial, text, integer, timestamp, pgEnum, real } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, boolean, timestamp, pgEnum, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -27,6 +27,8 @@ export const factChecksTable = pgTable("fact_checks", {
   sourceTrustScore: integer("source_trust_score"),
   shareableVerdict: text("shareable_verdict"),
   processingTimeMs: integer("processing_time_ms"),
+  userId: text("user_id"),
+  flaggedForReview: boolean("flagged_for_review").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   completedAt: timestamp("completed_at"),
 });

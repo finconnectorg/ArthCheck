@@ -1,0 +1,132 @@
+Build optional User Accounts for ArthCheck with these features.
+(No login required for basic use — accounts unlock power features)
+
+REGISTRATION / LOGIN:
+  - Google OAuth (primary)
+  - Email + OTP (no password needed)
+  - Guest mode: full access, no history saved
+
+USER DASHBOARD — "My Fact-Checks":
+  - History of all past verifications
+  - Filter by: date, verdict type, category
+  - Re-run old checks (refresh against latest sources)
+  - Bookmark important reports
+  - Export full history as CSV/PDF
+
+WATCHLIST FEATURE:
+  User can add topics/keywords to watchlist
+  TruthLens auto-alerts them when new misinformation 
+  detected on that topic
+  Examples: "Notify me of false claims about [political party]"
+             "Alert me to vaccine misinformation"
+             "Track economic data claims"
+
+CONTRIBUTION MODE (Power Users):
+  Verified users can:
+  - Submit sources for a claim not found by AI
+  - Flag incorrect verdicts for human review
+  - Earn "Verified Contributor" badge
+  - Contribute to open misinformation database
+
+BROWSER EXTENSION INTEGRATION:
+  When logged in, user's extension (see Section 7) 
+  syncs with dashboard.
+  Shows "You've verified 47 claims this month" stat.
+
+NOTIFICATION SETTINGS:
+  - Email digest: Daily / Weekly misinformation roundup
+  - Push notifications for watchlist alerts
+  - Weekly "Most Viral False Claims" newsletter
+
+SECTION 5 — ADMIN & EDITOR PANEL PROMPT
+Build a secure Admin Panel for TruthLens editorial and technical team.
+
+DASHBOARD OVERVIEW:
+  - Real-time claims processing queue
+  - Claims verified today / this week / this month
+  - Average accuracy score trend (line chart)
+  - Top 10 most-checked claims (trending misinformation radar)
+  - Error rate / failed verifications tracker
+  - API health status (all source APIs)
+  - User count and growth metrics
+
+HUMAN REVIEW QUEUE:
+  Claims flagged for human review appear here:
+  - Auto-flagged if confidence score < 60%
+  - Auto-flagged if claim touches elections, religion, 
+    or communal topics (sensitivity filter)
+  - User-flagged for incorrect verdict
+  Editor sees: Original claim, AI verdict, AI reasoning,
+               sources used, confidence scores
+  Editor can: Confirm AI verdict | Override verdict | 
+              Add human note | Escalate | Archive
+
+SOURCE MANAGEMENT:
+  Add / remove trusted sources from each category
+  Set trust score overrides for specific sources
+  Block specific domains from appearing in results
+  Monitor API health and response times per source
+
+CONTENT MODERATION:
+  View flagged submissions (spam, illegal content, abuse)
+  One-click block for repeat offenders
+  Export reports for law enforcement if needed
+
+ANALYTICS:
+  - Most common misinformation topics by week
+  - Accuracy score distribution histogram
+  - Geographic distribution of submissions (if IP permitted)
+  - Source reliability stats (which sources most often contradict claims)
+  - Manipulation tactic frequency charts
+
+FEATURED FACT-CHECK MANAGER:
+  Curate which verified reports appear on homepage
+  Schedule featured checks by date/event
+  Write editor's note for high-profile verdicts
+
+API KEY MANAGEMENT:
+  Monitor all third-party API usage and costs
+  Set rate limits per API
+  Failover routing (if Source A is down, auto-switch to Source B)
+
+SECTION 6 — SEARCH & EXPLORE SECTION PROMPT
+Build a public Explore / Search section — TruthLens's growing 
+fact-check archive (like a Wikipedia of verified claims).
+
+SEARCH BAR:
+  Full-text search across all past verified claims
+  Auto-suggest as user types ("Did you mean...")
+  Filter by: Verdict | Category | Date | Source | Score Range
+
+TRENDING NOW:
+  Real-time top 10 most-verified claims in last 24 hours
+  Shows claim snippet + verdict badge + check count
+  Refreshes every 15 minutes
+
+MISINFORMATION RADAR (Map View — optional):
+  Heatmap of where misinformation is most active
+  (based on IP geo-data if user consents)
+  Categories overlay toggle
+
+TOPIC PAGES:
+  Curated pages for major topics:
+    /topic/covid-vaccines
+    /topic/india-gdp
+    /topic/election-2024
+    /topic/rbi-policy
+  Each topic page shows:
+    - All verified claims on this topic
+    - Accuracy trend over time (line chart)
+    - Most common false narratives detected
+    - Official resource links
+
+LEADERBOARD — MOST SHARED FALSE CLAIMS:
+  Hall of shame for debunked misinformation
+  Shows: claim, times submitted, verdict, original source 
+         (if identified), share buttons
+
+WEEKLY DIGEST PAGE:
+  Auto-generated weekly summary:
+  "This week's Top 5 False Claims Busted"
+  Shareable as social media carousel
+  SEO-optimized for organic search traffic
