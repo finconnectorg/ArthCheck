@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   ShieldCheck, History as HistoryIcon, Info, Twitter, Github, Send,
-  Search, LogOut, LayoutDashboard, Settings, ChevronDown,
+  Search, LogOut, LayoutDashboard, Settings, ChevronDown, Mail, Phone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -133,7 +133,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       {/* ── FOOTER ──────────────────────────────────────────────── */}
       <footer className="border-t border-border/40 bg-foreground text-background mt-auto">
         <div className="container mx-auto px-4 py-14 max-w-6xl">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             {/* Brand column */}
             <div>
               <div className="flex items-center gap-2 mb-4">
@@ -186,6 +186,31 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     </Link>
                   </li>
                 ))}
+              </ul>
+            </div>
+
+            {/* Support column */}
+            <div>
+              <h4 className="text-sm font-semibold text-background/80 uppercase tracking-wider mb-4">Support</h4>
+              <ul className="space-y-3">
+                <li>
+                  <a
+                    href="mailto:finconnectorg@gmail.com"
+                    className="flex items-start gap-2 text-sm text-background/50 hover:text-background transition-colors group"
+                  >
+                    <Mail className="w-4 h-4 shrink-0 mt-0.5 text-background/40 group-hover:text-background/70 transition-colors" />
+                    <span>finconnectorg@gmail.com</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+918570019453"
+                    className="flex items-start gap-2 text-sm text-background/50 hover:text-background transition-colors group"
+                  >
+                    <Phone className="w-4 h-4 shrink-0 mt-0.5 text-background/40 group-hover:text-background/70 transition-colors" />
+                    <span>+91 8570019453</span>
+                  </a>
+                </li>
               </ul>
             </div>
 
