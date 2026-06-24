@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   ShieldCheck, History as HistoryIcon, Info, Twitter, Github, Send,
-  Search, User, LogOut, LayoutDashboard, Settings, ChevronDown,
+  Search, LogOut, LayoutDashboard, Settings, ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,11 +34,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       {/* ── HEADER ──────────────────────────────────────────────── */}
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group" data-testid="link-home-logo">
-            <div className="bg-primary text-primary-foreground p-1.5 rounded-sm transition-transform group-hover:scale-105">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <span className="font-serif font-bold text-xl tracking-tight">ArthCheck</span>
+          <Link href="/" className="flex items-center group" data-testid="link-home-logo">
+            <img
+              src="/logo.jpg"
+              alt="ArthCheck"
+              className="h-9 w-auto transition-transform group-hover:scale-105"
+            />
           </Link>
 
           <nav className="flex items-center gap-1 sm:gap-2">
@@ -136,10 +137,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             {/* Brand column */}
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="bg-primary text-primary-foreground p-1.5 rounded-sm">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <span className="font-serif font-bold text-xl">ArthCheck</span>
+                <img src="/logo.jpg" alt="ArthCheck" className="h-9 w-auto brightness-0 invert" />
               </div>
               <p className="text-sm text-background/60 leading-relaxed mb-5">
                 Built for truth. Powered by verified data. ArthCheck is a free, open fact-checking engine for everyone.
